@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【国際心理量子工学研究所 公認】超精密・深層魂波動（SOUL-WAVE™）性格診断</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-panel: rgba(30, 41, 59, 0.65);
+      --accent-cyan: #22d3ee;
+      --accent-purple: #a855f7;
+      --accent-pink: #ec4899;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(34, 211, 238, 0.28);
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.12), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding: 20px 14px 56px;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--accent-cyan);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse 1.5s infinite;
+    }
+
+    .sound-toggle {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .sound-toggle:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .emblem-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .emblem {
+      width: 82px;
+      height: 82px;
+      animation: spinSlow 22s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.45));
+    }
+
+    .institute-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1.hero-title {
+      text-align: center;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #ffffff 20%, #67e8f9 60%, #e879f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .trust-badge {
+      background: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .trust-badge strong {
+      display: block;
+      color: var(--accent-gold);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .trust-badge span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(2, 6, 23, 0.75);
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+      background-size: 200% 200%;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 14px 32px rgba(236, 72, 153, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .tiny-disclaimer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Quiz Screen */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .q-category {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .q-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 13px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: var(--accent-cyan);
+      transform: translateX(4px);
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Special Interactive Widgets */
+    .slider-box {
+      background: var(--bg-panel);
+      border-radius: 14px;
+      padding: 20px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 16px;
+    }
+
+    .slider-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .slider-num {
+      font-size: 2rem;
+      font-weight: 900;
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+    }
+
+    .slider-state {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    input[type="range"].tofu-slider {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      height: 10px;
+      cursor: pointer;
+    }
+
+    .rorschach-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(2, 6, 23, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    /* Dodging button stage */
+    .dodge-stage {
+      position: relative;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 10px;
+    }
+
+    .dodge-btn {
+      transition: transform 0.14s ease-out, background 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Fingerprint Scanner */
+    .scanner-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 16px;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px dashed rgba(34, 211, 238, 0.4);
+      border-radius: 16px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scan-btn {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-cyan);
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.22), rgba(15, 23, 42, 0.95));
+      color: var(--accent-cyan);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      touch-action: none;
+    }
+
+    .scan-btn.scanning {
+      transform: scale(0.95);
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.65);
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+    }
+
+    .scan-bar-wrap {
+      width: 100%;
+      max-width: 320px;
+      height: 10px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .scan-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+      transition: width 0.05s linear;
+    }
+
+    .telemetry-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* Fake AI Console Log */
+    .ai-console {
+      margin-top: 20px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #38bdf8;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ai-console .tag {
+      color: var(--accent-pink);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Loading Screen */
+    .loading-wrap {
+      text-align: center;
+      padding: 28px 10px;
+    }
+
+    .quantum-spinner {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 4px solid rgba(34, 211, 238, 0.15);
+      border-top-color: var(--accent-cyan);
+      border-right-color: var(--accent-purple);
+      animation: spin 0.9s linear infinite;
+    }
+
+    .loading-pct {
+      font-family: var(--font-mono);
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .loading-msg {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      min-height: 28px;
+      margin-bottom: 14px;
+    }
+
+    /* Result Screen */
+    .result-badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .rarity-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.25));
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #fde68a;
+    }
+
+    .tampered-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--accent-green);
+      color: #6ee7b7;
+    }
+
+    .result-name-line {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .result-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 3.8vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #fde68a, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .result-catchphrase {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 660px) {
+      .result-grid {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .radar-panel {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .stats-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-item {
+      background: var(--bg-panel);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .stat-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+    }
+
+    .stat-bar-bg {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .stat-bar-fg {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .analysis-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .analysis-box h3 {
+      font-size: 0.98rem;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .barnum-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .oracle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .oracle-card {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .oracle-card .label {
+      font-size: 11px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-secondary {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+
+    .btn-gold:hover {
+      border-color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinSlow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    /* ===== 野獣先輩 IMMN KING DANCE ===== */
+    .yaju-dancer {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .yaju-dancer {
+        display: none;
+      }
+    }
+
+    .yaju-dancer.left {
+      left: calc(50% - 460px);
+      transform: translateY(-50%);
+    }
+
+    .yaju-dancer.right {
+      right: calc(50% - 460px);
+      transform: translateY(-50%);
+    }
+
+    /* テキストラベル */
+    .yaju-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      text-shadow: 0 0 8px #f59e0b, 0 0 16px #ec4899;
+      text-align: center;
+      animation: yajuLabelPulse 0.8s infinite alternate;
+    }
+
+    @keyframes yajuLabelPulse {
+      from {
+        opacity: 0.6;
+        letter-spacing: 0.04em;
+      }
+
+      to {
+        opacity: 1.0;
+        letter-spacing: 0.16em;
+      }
+    }
+
+    /* ===== ドット絵スプライトシステム ===== */
+    /* 1px = 4px の 16x28 ドット絵 野獣先輩 */
+    .px {
+      width: 4px;
+      height: 4px;
+      display: inline-block;
+      position: absolute;
+    }
+
+    .yaju-sprite-wrap {
+      position: relative;
+      width: 64px;
+      height: 112px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 6px #ec4899) drop-shadow(0 0 14px #a855f7);
+    }
+
+    /* ボディ全体のバウンス */
+    .yaju-body {
+      position: absolute;
+      width: 64px;
+      height: 112px;
+      animation: yajuBounce 0.4s steps(1) infinite;
+      transform-origin: center bottom;
+    }
+
+    .yaju-dancer.right .yaju-body {
+      animation: yajuBounceR 0.4s steps(1) infinite;
+    }
+
+    @keyframes yajuBounce {
+      0% {
+        transform: translateY(0px) rotate(-6deg);
+      }
+
+      25% {
+        transform: translateY(-6px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(0px) rotate(6deg);
+      }
+
+      75% {
+        transform: translateY(-6px) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(0px) rotate(-6deg);
+      }
+    }
+
+    @keyframes yajuBounceR {
+      0% {
+        transform: scaleX(-1) translateY(0px) rotate(-6deg);
+      }
+
+      25% {
+        transform: scaleX(-1) translateY(-6px) rotate(0deg);
+      }
+
+      50% {
+        transform: scaleX(-1) translateY(0px) rotate(6deg);
+      }
+
+      75% {
+        transform: scaleX(-1) translateY(-6px) rotate(0deg);
+      }
+
+      100% {
+        transform: scaleX(-1) translateY(0px) rotate(-6deg);
+      }
+    }
+
+    /* 左腕 */
+    .yaju-arm-l {
+      position: absolute;
+      transform-origin: 8px 4px;
+      animation: armSwingL 0.4s steps(1) infinite;
+      left: 0px;
+      top: 36px;
+    }
+
+    @keyframes armSwingL {
+      0% {
+        transform: rotate(-70deg);
+      }
+
+      25% {
+        transform: rotate(-20deg);
+      }
+
+      50% {
+        transform: rotate(60deg);
+      }
+
+      75% {
+        transform: rotate(-20deg);
+      }
+
+      100% {
+        transform: rotate(-70deg);
+      }
+    }
+
+    /* 右腕 */
+    .yaju-arm-r {
+      position: absolute;
+      transform-origin: 8px 4px;
+      animation: armSwingR 0.4s steps(1) infinite;
+      right: 0px;
+      top: 36px;
+    }
+
+    @keyframes armSwingR {
+      0% {
+        transform: rotate(70deg);
+      }
+
+      25% {
+        transform: rotate(20deg);
+      }
+
+      50% {
+        transform: rotate(-60deg);
+      }
+
+      75% {
+        transform: rotate(20deg);
+      }
+
+      100% {
+        transform: rotate(70deg);
+      }
+    }
+
+    /* 脚 */
+    .yaju-leg-l {
+      position: absolute;
+      transform-origin: 8px 0px;
+      animation: legSwingL 0.4s steps(1) infinite;
+      left: 14px;
+      top: 72px;
+    }
+
+    .yaju-leg-r {
+      position: absolute;
+      transform-origin: 8px 0px;
+      animation: legSwingR 0.4s steps(1) infinite;
+      right: 14px;
+      top: 72px;
+    }
+
+    @keyframes legSwingL {
+      0% {
+        transform: rotate(-25deg);
+      }
+
+      50% {
+        transform: rotate(25deg);
+      }
+
+      100% {
+        transform: rotate(-25deg);
+      }
+    }
+
+    @keyframes legSwingR {
+      0% {
+        transform: rotate(25deg);
+      }
+
+      50% {
+        transform: rotate(-25deg);
+      }
+
+      100% {
+        transform: rotate(25deg);
+      }
+    }
+
+    /* 音符 */
+    .yaju-notes {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 15px;
+      animation: noteFloat 1.2s ease-in-out infinite;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @keyframes noteFloat {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(0px);
+      }
+
+      25% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-40px);
+      }
+    }
+
+    /* 吹き出し */
+    .yaju-bubble {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid #fde68a;
+      border-radius: 8px 8px 8px 2px;
+      padding: 3px 6px;
+      font-size: 9px;
+      color: #fde68a;
+      white-space: nowrap;
+      animation: bubblePop 2.4s ease-in-out infinite;
+      text-shadow: 0 0 4px #f59e0b;
+      max-width: 90px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    @keyframes bubblePop {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(4px);
+      }
+
+      15%,
+      85% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+      }
+    }
+
+    @keyframes neonBlink {
+
+      0%,
+      49% {
+        box-shadow: 0 0 18px rgba(236, 72, 153, 0.55), inset 0 0 12px rgba(244, 63, 94, 0.25);
+        border-color: #f43f5e;
+      }
+
+      50%,
+      100% {
+        box-shadow: 0 0 22px rgba(245, 158, 11, 0.65), inset 0 0 12px rgba(245, 158, 11, 0.25);
+        border-color: #f59e0b;
+      }
+    }
+
+    @keyframes marqueeSlide {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* --- Suspicious / Erotic-Parody Ads --- */
+    .top-bar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .shady-banner {
+      position: relative;
+      margin-bottom: 14px;
+      padding: 12px 34px 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(125deg, #2e0224 0%, #4c0519 48%, #1e1b4b 100%);
+      border: 2px solid #f43f5e;
+      animation: neonBlink 1.3s infinite;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .shady-banner:hover {
+      transform: scale(1.01);
+    }
+
+    .shady-ad-tag {
+      position: absolute;
+      top: 5px;
+      left: 8px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #fda4af;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .shady-fake-close {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.65);
+      color: #cbd5e1;
+      font-size: 10px;
+      line-height: 16px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .shady-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.45), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(251, 113, 133, 0.6);
+      margin-top: 8px;
+      position: relative;
+    }
+
+    .shady-thumb .mosaic-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -5px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      transform: rotate(-6deg);
+    }
+
+    .shady-copy {
+      flex: 1;
+      min-width: 0;
+      margin-top: 6px;
+    }
+
+    .shady-headline {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 1px 8px rgba(244, 63, 94, 0.7);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .shady-sub {
+      font-size: 11.5px;
+      color: #fbcfe8;
+    }
+
+    .shady-cta {
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.55);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .shady-cta {
+        display: none;
+      }
+    }
+
+    /* Inline shady native ad strip */
+    .inline-ad-box {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(131, 24, 67, 0.35), rgba(88, 28, 135, 0.35));
+      border: 1px dashed rgba(244, 114, 182, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .inline-ad-box:hover {
+      background: linear-gradient(90deg, rgba(157, 23, 77, 0.5), rgba(107, 33, 168, 0.5));
+    }
+
+    .inline-ad-text {
+      font-size: 12.5px;
+      color: #fce7f3;
+      font-weight: 700;
+    }
+
+    .inline-ad-text span.pr {
+      color: #fde047;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      margin-right: 6px;
+      border: 1px solid #fde047;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    /* Bottom Shady Grid */
+    .bottom-ads-section {
+      margin-top: 18px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(244, 114, 182, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .bottom-ads-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #f9a8d4;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .bottom-ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .shady-mini-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(76, 5, 25, 0.55));
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shady-mini-card:hover {
+      transform: translateY(-2px);
+      border-color: #fb7185;
+    }
+
+    .shady-mini-badge {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e11d48;
+      color: #fff;
+    }
+
+    .shady-mini-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef08a;
+      line-height: 1.35;
+    }
+
+    .shady-mini-desc {
+      font-size: 11.5px;
+      color: #fbcfe8;
+    }
+
+    /* Floating Fake Chat / Ero-Bait Popup */
+    .floating-chat-ad {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      width: 295px;
+      max-width: calc(100vw - 32px);
+      background: linear-gradient(145deg, #1f0a1d, #0f172a);
+      border: 2px solid #ec4899;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(236, 72, 153, 0.45);
+      z-index: 80;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .floating-chat-ad.hidden-ad {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px);
+    }
+
+    .chat-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f43f5e, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      position: relative;
+      border: 2px solid #fbcfe8;
+    }
+
+    .chat-online {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #0f172a;
+    }
+
+    .chat-ad-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-ad-sender {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f9a8d4;
+      margin-bottom: 2px;
+    }
+
+    .chat-ad-msg {
+      font-size: 12px;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .chat-ad-close {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 1px solid #f472b6;
+      color: #f9a8d4;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ad Trap Modal / Interstitial */
+    .ad-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .ad-modal {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #1e081c, #0f172a);
+      border: 2px solid #f43f5e;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(244, 63, 94, 0.4);
+      position: relative;
+      text-align: center;
+    }
+
+    .ad-modal-fake-x {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.6);
+      color: #94a3b8;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .ad-modal-emoji {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .ad-modal-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      background: #e11d48;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .ad-modal-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .ad-modal-text {
+      font-size: 0.92rem;
+      color: #f8fafc;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .ad-modal-note {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .ad-modal-close-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      background: linear-gradient(135deg, #be185d, #7e22ce);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dancer-gif {
+      width: 120px;
+      /* GIFの大きさ */
+      height: auto;
+    }
+
+    /* 幅120pxでも中央のカードに重ならない位置 */
+    .yaju-dancer.left {
+      left: calc(50% - 520px);
+    }
+
+    .yaju-dancer.right {
+      right: calc(50% - 520px);
+    }
+
+    /* 画面が狭いときは非表示 */
+    @media (max-width: 1060px) {
+      .yaju-dancer {
+        display: none;
+      }
+    }
+
+    /* 左右の余白を上から下まで使う枠 */
+    .yaju-dancer.left,
+    .yaju-dancer.right {
+      top: 0;
+      bottom: 0;
+      width: calc(50% - 390px);
+      /* 中央のカードを除いた幅 */
+      transform: none;
+      gap: 0;
+      overflow: hidden;
+      /* はみ出した部分を切り取る */
+    }
+
+    .yaju-dancer.left {
+      left: 0;
+      right: auto;
+    }
+
+    .yaju-dancer.right {
+      right: 0;
+      left: auto;
+    }
+
+    /* GIFを枠いっぱいに広げて切り抜く */
+    .dancer-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* 縦横比を保ったまま切り抜き */
+      object-position: center center;
+      /* 中央を表示 */
+    }
+
+    /* 画面が狭いときは非表示 */
+    @media (max-width: 1060px) {
+      .yaju-dancer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 左のGIF -->
+  <div class="yaju-dancer left" aria-hidden="true">
+    <img class="dancer-gif" src="inmu-king.gif" alt="">
+  </div>
+
+  <!-- 右のGIF -->
+  <div class="yaju-dancer right" aria-hidden="true">
+    <img class="dancer-gif" src="inmu-king.gif" alt="">
+  </div>
+
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span>SOUL-WAVE™ ENGINE v9.4.2-β (量子解析稼働中)</span>
+      </div>
+      <div class="top-bar-actions">
+        <button type="button" id="soundToggle" class="sound-toggle">🔊 効果音: ON</button>
+      </div>
+    </div>
+
+    <!-- TOP SHADY AD BANNER -->
+    <div id="topShadyBanner" class="shady-banner" role="button" tabindex="0" aria-label="特別広告バナー">
+      <span class="shady-ad-tag">PR / 大人の限定オファー</span>
+      <button type="button" id="topAdFakeClose" class="shady-fake-close" title="閉じる">×</button>
+      <div id="topAdThumb" class="shady-thumb">💋<span class="mosaic-badge">モザイク</span></div>
+      <div class="shady-copy">
+        <div id="topAdHeadline" class="shady-headline">【緊急♡】今夜、半径3m以内で寂しがっている〇〇がいます！</div>
+        <div id="topAdSub" class="shady-sub">会員数800万人突破！今すぐ秘密のメッセージを確認する▶</div>
+      </div>
+      <div class="shady-cta">今すぐ覗く♡</div>
+    </div>
+
+    <main class="card">
+      <!-- SCREEN 1: START -->
+      <section id="screen-start">
+        <div class="emblem-wrap">
+          <svg class="emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" />
+            <circle cx="50" cy="50" r="34" stroke="#a855f7" stroke-width="1.5" />
+            <polygon points="50,10 85,72 15,72" stroke="#ec4899" stroke-width="2" fill="rgba(236,72,153,0.08)" />
+            <polygon points="50,90 15,28 85,28" stroke="#22d3ee" stroke-width="1.5" fill="rgba(34,211,238,0.06)" />
+            <circle cx="50" cy="50" r="6" fill="#f59e0b" />
+          </svg>
+        </div>
+
+        <div class="institute-label">国際心理量子工学研究所 公認プログラム</div>
+        <h1 class="hero-title">超精密・深層魂波動（SOUL-WAVE™）性格診断</h1>
+        <p class="hero-sub">最新の量子もつれAIが、あなたの深層心理・潜在的欲望・前世のカルマまで0.3秒で完全に丸裸にします。</p>
+
+        <div class="badges-grid">
+          <div class="trust-badge">
+            <strong>独自特許出願中</strong>
+            <span>量子心理マトリクス解析</span>
+          </div>
+          <div class="trust-badge">
+            <strong>累計 89億人 診断</strong>
+            <span>満足度 99.98%（当社調べ）</span>
+          </div>
+          <div class="trust-badge">
+            <strong>極秘プロファイリング</strong>
+            <span>生体・脳波リアルタイム同調</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="nicknameInput">あなたの呼び名（または秘密のコードネーム）</label>
+          <input type="text" id="nicknameInput" class="text-input" placeholder="例：クロワッサン、たかし、名無しの勇者..."
+            maxlength="24" />
+        </div>
+
+        <button type="button" id="startBtn" class="btn-primary">🧬 無料（今だけ0円）で深層診断を開始する</button>
+
+        <p class="tiny-disclaimer">
+          ※本診断は極めて高度な波動演算を行うため、心拍数やスマホの傾きが結果に微妙に作用する場合があります。
+        </p>
+      </section>
+
+      <!-- SCREEN 2: QUIZ -->
+      <section id="screen-quiz" class="hidden">
+        <div class="progress-header">
+          <span id="qCounter">QUESTION 1 / 12</span>
+          <span id="qSync">魂同期率: 12.4%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="qCategory" class="q-category">深層心理テスト</div>
+        <h2 id="qTitle" class="q-title"></h2>
+        <p id="qHint" class="q-hint"></p>
+
+        <div id="qBody"></div>
+
+        <div class="ai-console">
+          <span class="tag">[AI解析ログ]</span>
+          <span id="aiLogText">被験者の微細な反応から深層波動を抽出しています...</span>
+        </div>
+
+        <div id="inlineQuizAd" class="inline-ad-box" role="button" tabindex="0">
+          <div class="inline-ad-text">
+            <span class="pr">PR</span>
+            <span id="inlineQuizAdText">【禁断♡】たった1滴で異性が振り返る！？魅惑のフェロモン香水『魅惑の夜』</span>
+          </div>
+          <span style="font-size:12px;color:#fda4af;white-space:nowrap;">詳細▶</span>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: LOADING -->
+      <section id="screen-loading" class="hidden">
+        <div class="loading-wrap">
+          <div class="quantum-spinner"></div>
+          <div id="loadingPct" class="loading-pct">0%</div>
+          <div id="loadingMsg" class="loading-msg">量子心理データベースに接続中...</div>
+          <div class="progress-track" style="max-width: 440px; margin: 0 auto 14px;">
+            <div id="loadingBar" class="progress-fill"></div>
+          </div>
+          <p class="tiny-disclaimer">※深層魂データを照合中です。そのまま少々お待ちください。</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: RESULT -->
+      <section id="screen-result" class="hidden">
+        <div class="result-badge-row">
+          <span id="resultRarity" class="rarity-pill">SSR：超希少種</span>
+          <span id="tamperedBadge" class="tampered-pill hidden">💎 波動ブースト適用済</span>
+        </div>
+        <div id="resultNameLine" class="result-name-line"></div>
+        <h2 id="resultTitle" class="result-title"></h2>
+        <p id="resultCatchphrase" class="result-catchphrase"></p>
+
+        <div class="result-grid">
+          <div class="radar-panel">
+            <svg id="radarSvg" class="radar-svg" viewBox="-170 -145 340 290" aria-label="性格レーダーチャート"></svg>
+          </div>
+          <div id="statsBars" class="stats-bars"></div>
+        </div>
+
+        <div class="analysis-box">
+          <h3>🔮 深層魂波動プロファイリング</h3>
+          <ul id="barnumList" class="barnum-list"></ul>
+        </div>
+
+        <div class="oracle-grid">
+          <div class="oracle-card">
+            <div class="label">🍀 運命のラッキーアイテム</div>
+            <div id="luckyItem"></div>
+          </div>
+          <div class="oracle-card">
+            <div class="label">⚡ 注意すべき瞬間の出来事</div>
+            <div id="dangerEvent"></div>
+          </div>
+          <div class="oracle-card">
+            <div class="label">👻 守護霊からの極秘メッセージ</div>
+            <div id="guardianMsg"></div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="padStatsBtn" class="btn-secondary btn-gold">💎 波動を特別ブーストする</button>
+          <button type="button" id="rerollBtn" class="btn-secondary">🎲 別次元の人格を再解析する</button>
+          <button type="button" id="copyBtn" class="btn-secondary">📋 鑑定書をコピーする</button>
+          <button type="button" id="retryBtn" class="btn-secondary">🔄 最初から診断し直す</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM SHADY ADS GRID -->
+    <section id="bottomAdsSection" class="bottom-ads-section" aria-label="おすすめの特別オファー">
+      <div class="bottom-ads-header">
+        <span>🔞 スポンサーリンク・今夜の特別オファー</span>
+        <span style="font-family:var(--font-mono);color:#94a3b8;">AD-NETWORK: SHADY-NET</span>
+      </div>
+      <div class="bottom-ads-grid">
+        <div class="shady-mini-card" data-ad-id="capsule">
+          <span class="shady-mini-badge">夜専用♡ 限界突破</span>
+          <div class="shady-mini-title">【閲覧注意】夜が3倍長くなる！？禁断の赤いカプセル</div>
+          <div class="shady-mini-desc">飲むだけで翌朝まで目がギンギンに冴えわたる秘密のレシピとは…</div>
+        </div>
+        <div class="shady-mini-card" data-ad-id="madam">
+          <span class="shady-mini-badge">秘密の相談室</span>
+          <div class="shady-mini-title">「年上の艶めかしい女性に甘えてみませんか？」深夜限定♡</div>
+          <div class="shady-mini-desc">今すぐ匿名でトーク開始！あなたの孤独を優しく包み込みます</div>
+        </div>
+        <div class="shady-mini-card" data-ad-id="fortune">
+          <span class="shady-mini-badge">※悪用厳禁※</span>
+          <div class="shady-mini-title">この画像を見た3秒後に通帳を見ろ！億万長者の札束波動</div>
+          <div class="shady-mini-desc">秘密の開運メソッドで今夜から金運が急上昇！？</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLOATING ERO-BAIT CHAT POPUP -->
+  <div id="floatingChatAd" class="floating-chat-ad hidden-ad" role="button" tabindex="0">
+    <button type="button" id="chatAdClose" class="chat-ad-close" title="閉じる">×</button>
+    <div class="chat-avatar">
+      💋
+      <span class="chat-online"></span>
+    </div>
+    <div class="chat-ad-body">
+      <div id="chatAdSender" class="chat-ad-sender">ミサキ(24)♡ ・ 今オンライン</div>
+      <div id="chatAdMsg" class="chat-ad-msg">「ねえ、診断の途中？今ヒマだから2人きりで話そ…♡」</div>
+    </div>
+  </div>
+
+  <!-- SHADY AD REVEAL / INTERSTITIAL MODAL -->
+  <div id="adModalBackdrop" class="ad-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="ad-modal">
+      <button type="button" id="adModalFakeX" class="ad-modal-fake-x" title="閉じる（ダミー）">×</button>
+      <div id="adModalEmoji" class="ad-modal-emoji">🍮</div>
+      <div id="adModalTag" class="ad-modal-tag">怪しい広告の真実</div>
+      <h3 id="adModalTitle" class="ad-modal-title"></h3>
+      <p id="adModalText" class="ad-modal-text"></p>
+      <p id="adModalNote" class="ad-modal-note"></p>
+      <button type="button" id="adModalCloseBtn" class="ad-modal-close-btn">広告を閉じて戻る</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      // --- State & Metrics (uselessly tracked for comedy) ---
+      const state = {
+        nickname: "名無しの迷える子羊",
+        step: 0,
+        soundEnabled: true,
+        mouseDistance: 0,
+        lastMouse: null,
+        startTime: Date.now(),
+        dodgeCount: 0,
+        sliderVal: 64,
+        pickedKaraage: false,
+        trustedQuack: false,
+        tampered: false,
+        currentArchetypeIndex: 0,
+        recentArchetypes: [],
+        choiceIndices: [],
+        stats: [0, 0, 0, 0, 0, 0]
+      };
+
+      const STAT_LABELS = [
+        "現実逃避力",
+        "布団への忠誠心",
+        "謎の根拠なき自信",
+        "深夜ラーメン許容値",
+        "検索履歴の闇深さ",
+        "なんとかなる精神"
+      ];
+
+      const ARCHETYPES = [
+        {
+          rarity: "UR：超常的めんどくさがり",
+          title: "深夜2時の冷蔵庫パトロール隊長",
+          catchphrase: "「お腹は空いてない。ただ、そこに冷たい世界があるから開けるのだ。」",
+          barnum: [
+            "あなたは普段、周囲からは「意外としっかりしている人」と思われがちですが、一人になると急に靴下を片方だけ脱いだままスマホを見続けることがありますね？",
+            "決断力があるように見えて、コンビニのレジ横のホットスナックの前では3分ほど人生の岐路に立たされる繊細な心の持ち主です。",
+            "過去のちょっと恥ずかしい発言を、お風呂で頭を洗っている最中に突然思い出して「うわっ」と声に出す特殊能力を持っています。"
+          ],
+          luckyItem: "少し角が欠けたマグカップ（または昨日のレシート）",
+          dangerEvent: "自動ドアの前で立ち止まったのに反応しない瞬間",
+          guardian: "「まあ、明日やればなんとかなるやろ（責任は取らんけど）」"
+        },
+        {
+          rarity: "SSR：繊細すぎる猛獣",
+          title: "既読スルーの理由を3時間考察する哲学者",
+          catchphrase: "「『了解！』のビックリマークが1個減った。これは国際問題だ。」",
+          barnum: [
+            "相手を気遣う優しさを持っていますが、その優しさの8割は「嫌われたくない」という高度な防衛本能から生成されています。",
+            "メールやチャットを送る前に3回読み直すのに、送信した直後に致命的な誤字に気づく呪いにかかっています。",
+            "「いつでも寝られる」と豪語しつつ、布団に入ってから謎の調べ物を始めて気づいたら深夜になっているタイプです。"
+          ],
+          luckyItem: "充電が残り17%のモバイルバッテリー",
+          dangerEvent: "店員さんの「こちら温めますか？」に「大丈夫です」と意味不明な返しをするとき",
+          guardian: "「誰もそこまでお前のこと気にしてないから安心して寝ろ」"
+        },
+        {
+          rarity: "LEGEND：記憶の迷宮",
+          title: "買い物メモを持って行くのに買い忘れる賢者",
+          catchphrase: "「目的のものは忘れたが、見切り品のスイーツだけは確実に確保した。」",
+          barnum: [
+            "自分では計画的だと思っていますが、その計画はだいたい開始15分でアドリブに差し替えられます。",
+            "「あと5分だけ」と心の中で唱えながら、結果的に2時間溶かすタイムリープの達人です。",
+            "本当にやる気を出せば世界を変えられると薄々思っていますが、今日はまだその日ではないと感じています。"
+          ],
+          luckyItem: "使い切ったのか残ってるのか微妙な乾電池",
+          dangerEvent: "部屋を移動した瞬間に「何しに来たんだっけ」となる現象",
+          guardian: "「メモはポケットから出して読まないと意味がないぞ」"
+        },
+        {
+          rarity: "SR：高貴なる先延ばし",
+          title: "休日の午前中を「あと5分」で溶かす貴族",
+          catchphrase: "「午後から本気を出す。なお、何時の午後とは明言していない。」",
+          barnum: [
+            "周囲の空気を読む力に長けていますが、本当は「早く家に帰って横になりたい」と考えている時間が人生の6割を占めています。",
+            "新しい趣味や習慣を始めるとき、道具やアプリを揃えた時点で80%満足してしまう傾向があります。",
+            "誰かに褒められると「いやいやそんな」と謙遜しつつ、内心では3日ほどニヤニヤが止まりません。"
+          ],
+          luckyItem: "洗濯したてでまだ温かいタオル",
+          dangerEvent: "「今日こそ早寝する」と宣言した日に限って面白い動画が見つかること",
+          guardian: "「休日くらい何もしなくても罰は当たらん、たぶん」"
+        },
+        {
+          rarity: "MYTHIC：平和的イエスマン",
+          title: "美容室で「いい感じで」と言ってしまう勇者",
+          catchphrase: "「イメージと違っても『あ、すごくサッパリしました！』と笑顔で言える。」",
+          barnum: [
+            "争いを好まない平和主義者ですが、心の中ではツッコミの弾幕を毎秒60発ほど撃ち込んでいます。",
+            "初対面の人の名前を3秒で忘れる代わりに、どうでもいいCMのフレーズは20年覚えています。",
+            "「これ買おうかな」とネットのカートに商品を入れたまま、1ヶ月熟成させるのが得意です。"
+          ],
+          luckyItem: "コンビニでもらった使っていない割り箸",
+          dangerEvent: "向かいから歩いてきた人と左右同じ方向に避けてお見合いになる瞬間",
+          guardian: "「その愛想笑い、そろそろ国民栄誉賞もらえるレベルだぞ」"
+        },
+        {
+          rarity: "GOD：悟り系マイペース",
+          title: "Wi-Fiが切れた瞬間に悟りを開く仙人",
+          catchphrase: "「電波がないなら、天井のシミでも数えていればいいじゃない。」",
+          barnum: [
+            "一見するとマイペースで動じないように見えますが、実はお気に入りのマグカップが洗われていないだけで小さく絶望しています。",
+            "人からの相談には驚くほど的確なアドバイスをするのに、自分のことになると急に「まあいっか」で済ませます。",
+            "実は心の中に「絶対に誰にも見せない理想の自分フォルダ」を大切に保管しています。"
+          ],
+          luckyItem: "ポケットの奥から出てきた謎の小銭（47円分）",
+          dangerEvent: "スマホを顔の上に落として悟りが強制終了するとき",
+          guardian: "「お前の脳内ストレージ、9割が雑学で埋まってるな」"
+        },
+        {
+          rarity: "SSR+：夜型ハンター",
+          title: "深夜のラーメン屋の前で理性が蒸発する戦士",
+          catchphrase: "「明日から本気のダイエットをする。だから今夜の背脂は必要経費だ。」",
+          barnum: [
+            "日中は健康や節約を意識しているのに、夜23時を過ぎたあたりから急に「まあ今日くらいいいか」という悪魔が覚醒します。",
+            "メニューを散々迷ったあげく、結局いつも頼んでいる定番メニューに着地する安定志向を持っています。",
+            "「一口ちょうだい」と言われると笑顔で差し出しつつ、心の中で何グラム減ったか精密に計測しています。"
+          ],
+          luckyItem: "テーブルの隅に置いてある謎の紅生姜",
+          dangerEvent: "深夜の通販番組を見て「これ絶対人生変わる！」と信じかける瞬間",
+          guardian: "「カロリーは寝て忘れろ。明日いっぱい歩けばチャラだ」"
+        },
+        {
+          rarity: "MYTHIC：通知潔癖症",
+          title: "未読バッジが1個でも残っていると眠れない潔癖王",
+          catchphrase: "「中身は読んでない。赤い丸が消えたという事実だけが美しい。」",
+          barnum: [
+            "大雑把に見えて、実はスマホのアイコン配置や音量バーの数字に謎のこだわりを持っています。",
+            "グループチャットで誰かが話題を変えた瞬間、本当は前の話題にツッコミたかったのに飲み込む優しさがあります。",
+            "パソコンやスマホのタブを30個くらい開きっぱなしにして「あとで読む」を半年放置しがちです。"
+          ],
+          luckyItem: "画面の指紋を綺麗に拭き取れるメガネ拭き",
+          dangerEvent: "メルマガを全部開封した直後にまた3件届く絶望",
+          guardian: "「その几帳面さ、たまには部屋の片付けにも使ってやれ」"
+        },
+        {
+          rarity: "UR：送料無料の奴隷",
+          title: "「あと500円で送料無料」で3000円余計に買う魔術師",
+          catchphrase: "「送料500円を払うのは敗北。だから不要なクッションを買うのは勝利。」",
+          barnum: [
+            "お金には堅実な一面があるのに、「期間限定」「残り1点」「ポイント10倍」の文字を見ると理性のブレーキが故障します。",
+            "ポイントカードを財布に入れているのに、レジで出すタイミングを逃して「あ、大丈夫です」と言いがちです。",
+            "100円ショップに行くと、本当に欲しかった110円のもの以外に謎の便利グッズをカゴに5個入れています。"
+          ],
+          luckyItem: "ポイント有効期限が明日までのクーポン",
+          dangerEvent: "買った翌日にもっと安いセールが始まる現象",
+          guardian: "「経済を回していると思えばお前はもう英雄だよ」"
+        },
+        {
+          rarity: "GOD：終盤覚醒型",
+          title: "締切3時間前から覚醒する伝説のデスマーチ職人",
+          catchphrase: "「ピンチになるほど脳から謎の黄金物質が出てくる気がする。」",
+          barnum: [
+            "余裕があるうちは急に机の掃除や部屋の模様替えを始めてしまい、本当の敵から目を背ける才能があります。",
+            "いざ追い込まれると人間離れした集中力を発揮しますが、終わった瞬間に3日分の疲労が一気に押し寄せます。",
+            "「次回からは計画的にやろう」と毎回誓うものの、次のピンチでも全く同じセリフを吐いています。"
+          ],
+          luckyItem: "なぜか書き味だけが異常に良い100均のボールペン",
+          dangerEvent: "「まだ大丈夫」と時計を見たら思ったより2時間進んでいたとき",
+          guardian: "「そろそろ学習しろと言いたいが、どうせ次もギリギリだな」"
+        },
+        {
+          rarity: "EX：脳内シネマ監督",
+          title: "雨の日の窓際で急に映画の主人公気取りになる詩人",
+          catchphrase: "「イヤホンで好きな曲を流した瞬間、通学・通勤路がハリウッドになる。」",
+          barnum: [
+            "一人で歩いているとき、もし今ここに敵が襲ってきたらどう撃退するかという謎のシミュレーションを時々しています。",
+            "感動的な映画やアニメを見ると、その後3日間くらい口調や姿勢がその作品に引っ張られます。",
+            "実は心の中に「絶対に誰にも言わないけどちょっとカッコいいと思っている設定」を飼っています。"
+          ],
+          luckyItem: "風の音がいい感じに聞こえるお気に入りのイヤホン",
+          dangerEvent: "サビに合わせてカッコよく歩こうとして段差でつまずく瞬間",
+          guardian: "「その脳内BGM、そろそろサントラ化して売れるぞ」"
+        },
+        {
+          rarity: "LEGEND：秘密の忍者",
+          title: "シークレットブラウザを閉じ忘れて冷や汗をかく忍者",
+          catchphrase: "「ちょっと調べ物をしただけだ。誰にも後ろめたいことなどない（震え声）。」",
+          barnum: [
+            "普段はポーカーフェイスを装っていますが、自分のスマホ画面を他人が覗き込む気配には野生動物並みの反応速度を見せます。",
+            "後から見返すと「なんで俺これ検索したんだろう」という恥ずかしい検索履歴が週に3回は発生します。",
+            "秘密を守るのは得意ですが、サプライズを仕掛けようとするとソワソワして顔に出やすい可愛い一面があります。"
+          ],
+          luckyItem: "覗き見防止フィルター（または画面を伏せる素早さ）",
+          dangerEvent: "人に写真を見せようとしてスクロールされそうになる瞬間",
+          guardian: "「履歴は消せても、神様と守護霊には全部見えてるからな」"
+        },
+        {
+          rarity: "SR+：断れない聖母",
+          title: "興味のない話を「へぇ〜！」で30分聞いてしまう聖人",
+          catchphrase: "「今『ちょっと急いでて』と言えば終わるのに、タイミングを完全に失った。」",
+          barnum: [
+            "誰に対しても角を立てないように振る舞うため、周囲から「話しやすくていい人」という最高かつ面倒なポジションを任されがちです。",
+            "本当は断りたいお誘いでも、相手が傷つかない言い訳を20分かけて考えた結果「とりあえず行く」と返事してしまいます。",
+            "解散した瞬間に急に無言になり、一人で帰る道中で一気にHPが回復していくタイプです。"
+          ],
+          luckyItem: "いつでも通話中を装えるダミー着信アプリ（または腕時計）",
+          dangerEvent: "エレベーターで知人と2人きりになったときの微妙な沈黙",
+          guardian: "「たまには『今日は無理！』って言っていいんだぞ、聖母よ」"
+        },
+        {
+          rarity: "UR+：深夜の啓示者",
+          title: "深夜3時に突然「人生変えるメモ」を書いて翌朝恥ずかしくなる予言者",
+          catchphrase: "「あの時の俺は完全に真理に到達していた。朝起きて読み返すまでは。」",
+          barnum: [
+            "夜が更けるにつれて謎の創作意欲や「明日から生まれ変わるぞ」という全能感が湧き上がってきます。",
+            "スマートフォンのメモ帳には、過去の自分が書いたポエムや謎のビジネスアイデアがひっそりと眠っています。",
+            "他人からの評価は気になるものの、最終的には「まあ自分の人生だしな」と開き直れる強さを持っています。"
+          ],
+          luckyItem: "白紙のページが9割残っている高級ノート",
+          dangerEvent: "寝ぼけながら書いたSNSの下書きをうっかり投稿しかける瞬間",
+          guardian: "「深夜のテンションで重要な決断をするな。朝まで待て」"
+        },
+        {
+          rarity: "SSR：不屈の夜更かし",
+          title: "「今日こそ23時に寝る」を週5回破るチャレンジャー",
+          catchphrase: "「ベッドには23時に入った。そこからスマホを見始めたのは計算外だった。」",
+          barnum: [
+            "睡眠の大切さを誰よりも理解しているのに、夜の自由時間が楽しすぎてついつい夜更かししてしまいます。",
+            "「あと1動画だけ」「あと1ページだけ」と自分に甘い交渉を持ちかけ、毎回あっさり敗北しています。",
+            "休日のお昼頃に目が覚めて、窓の外のまぶしさに「今日も世界は平和だな」と謎の達成感を味わうことがあります。"
+          ],
+          luckyItem: "遮光率99.9%の分厚いカーテン",
+          dangerEvent: "「あと3時間しか寝られない」と気づいた瞬間の虚無感",
+          guardian: "「今夜こそ早く寝ろ。…どうせまた動画見るんだろうけどな」"
+        }
+      ];
+
+      // --- Web Audio API (no external files needed!) ---
+      let audioCtx = null;
+      function beep(freq = 520, duration = 0.08, type = "sine", gainVal = 0.06) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) { }
+      }
+
+      function playFanfare() {
+        if (!state.soundEnabled) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          setTimeout(() => beep(f, 0.18, "triangle", 0.08), idx * 95);
+        });
+      }
+
+      // --- DOM helpers ---
+      const $ = (id) => document.getElementById(id);
+      const screens = {
+        start: $("screen-start"),
+        quiz: $("screen-quiz"),
+        loading: $("screen-loading"),
+        result: $("screen-result")
+      };
+
+      function showScreen(name) {
+        Object.entries(screens).forEach(([k, el]) => {
+          el.classList.toggle("hidden", k !== name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showToast(msg) {
+        const toast = $("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function setAiLog(msg) {
+        $("aiLogText").textContent = msg;
+      }
+
+      // Track mouse movement distance for wave telemetry
+      window.addEventListener("mousemove", (e) => {
+        if (state.lastMouse) {
+          const dx = e.clientX - state.lastMouse.x;
+          const dy = e.clientY - state.lastMouse.y;
+          state.mouseDistance += Math.hypot(dx, dy);
+        }
+        state.lastMouse = { x: e.clientX, y: e.clientY };
+      }, { passive: true });
+
+      // Sound toggle
+      $("soundToggle").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        $("soundToggle").textContent = state.soundEnabled ? "🔊 効果音: ON" : "🔇 効果音: OFF";
+        if (state.soundEnabled) beep(660, 0.08);
+      });
+
+      // Start button
+      $("startBtn").addEventListener("click", () => {
+        const raw = $("nicknameInput").value.trim();
+        state.nickname = raw || "名無しの迷える子羊";
+        state.step = 0;
+        state.startTime = Date.now();
+        state.dodgeCount = 0;
+        state.pickedKaraage = false;
+        state.trustedQuack = false;
+        state.tampered = false;
+        state.choiceIndices = [];
+        beep(580, 0.09, "triangle");
+        showScreen("quiz");
+        renderQuestion();
+      });
+
+      // --- Question Definitions (12 chaotic questions) ---
+      const QUESTIONS = [
+        {
+          category: "第1検査：覚醒時プロトコル",
+          title: "目覚まし時計が鳴る1分前に目が覚めました。あなたの行動は？",
+          hint: "※回答にかかった反応速度から、あなたの睡眠相と前世の職業を算出します。",
+          aiLog: "初期脳波をキャリブレーション中... 魂の周波数を受信しています。",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "あと1分を全力で噛みしめて目を閉じる", log: "→ 布団への強い信仰心が観測されました。" },
+              { k: "B", text: "「勝ったな」と勝利宣言をしてから二度寝する", log: "→ 無謀かつ勇敢な精神波動を検出しました。" },
+              { k: "C", text: "天井を見つめながら「そもそも朝とは何か」と考える", log: "→ 哲学的現実逃避の波形を確認しました。" },
+              { k: "D", text: "そもそも目覚ましをかけておらず飛び起きる", log: "→ 野性味あふれるタイム感覚を記録しました。" }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog(opt.log);
+              next();
+            });
+          }
+        },
+        {
+          category: "第2検査：メンタル粘度測定",
+          title: "今のあなたの「心の豆腐度（崩れやすさ）」を直感で指定してください。",
+          hint: "スライダーを左右に動かして『決定』を押してください。限界値を超えると液状化します。",
+          aiLog: "深層メンタルの水分量と繊細さ指数を測定中...",
+          render: (body, next) => {
+            const box = document.createElement("div");
+            box.className = "slider-box";
+            box.innerHTML = `
+              <div class="slider-readout">
+                <span id="sliderNum" class="slider-num">64%</span>
+                <span id="sliderState" class="slider-state">絹ごし豆腐レベル</span>
+              </div>
+              <input type="range" id="tofuRange" class="tofu-slider" min="0" max="250" value="64" />
+            `;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-primary";
+            btn.textContent = "この豆腐度で確定する";
+
+            body.appendChild(box);
+            body.appendChild(btn);
+
+            const range = box.querySelector("#tofuRange");
+            const numEl = box.querySelector("#sliderNum");
+            const stateEl = box.querySelector("#sliderState");
+
+            function updateSliderLabel(val) {
+              numEl.textContent = `${val}%`;
+              if (val < 20) stateEl.textContent = "高野豆腐（カッチカチ）";
+              else if (val < 55) stateEl.textContent = "木綿豆腐（ちょっと頑固）";
+              else if (val < 95) stateEl.textContent = "絹ごし豆腐（繊細）";
+              else if (val <= 120) stateEl.textContent = "おぼろ豆腐（スプーン必須）";
+              else if (val <= 190) stateEl.textContent = "もはや豆乳（液体）";
+              else stateEl.textContent = "豆腐の概念（空気と同化）";
+            }
+
+            range.addEventListener("input", () => {
+              const v = Number(range.value);
+              state.sliderVal = v;
+              updateSliderLabel(v);
+              if (v > 150) beep(740, 0.03, "sine", 0.03);
+            });
+
+            btn.addEventListener("click", () => {
+              state.choiceIndices.push(Math.floor(state.sliderVal / 25));
+              setAiLog(`豆腐度 ${state.sliderVal}% の波動を量子マトリクスに送信しました。`);
+              next();
+            });
+          }
+        },
+        {
+          category: "第3検査：ロールシャッハ量子投影法",
+          title: "以下の極めて複雑な深層図形は、今のあなたには何に見えますか？",
+          hint: "心理音響工学に基づき生成された深層投影図形です。直感でお答えください。",
+          aiLog: "網膜の反射から潜在的欲求をスキャン中...",
+          render: (body, next) => {
+            const art = document.createElement("div");
+            art.className = "rorschach-box";
+            art.innerHTML = `
+              <svg width="180" height="130" viewBox="0 0 180 130" aria-hidden="true">
+                <circle cx="90" cy="65" r="44" fill="#ef4444" opacity="0.92" />
+                <circle cx="75" cy="54" r="6" fill="#0f172a" />
+                <circle cx="106" cy="56" r="5" fill="#0f172a" />
+                <path d="M 74 78 Q 90 90 107 76" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </svg>
+            `;
+            body.appendChild(art);
+
+            const optsWrap = document.createElement("div");
+            body.appendChild(optsWrap);
+
+            const opts = [
+              { k: "A", text: "燃え盛る情熱の太陽" },
+              { k: "B", text: "高級そうな梅干し（しそ風味）" },
+              { k: "C", text: "ニコニコした赤いじゃがいも" },
+              { k: "D", text: "実家のWi-Fiルーターの赤いランプ" }
+            ];
+            renderOptions(optsWrap, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog("潜在的食欲と情熱の比率を演算しました。");
+              next();
+            });
+          }
+        },
+        {
+          category: "第4検査：秘数ソウルナンバー同調",
+          title: "今この瞬間、もっともあなたの魂が共鳴する「運命の数字」を1つ選んでください。",
+          hint: "※計算は不要です。脳が最初に反応した番号をタップしてください。",
+          aiLog: "ピタゴラス量子数秘術データベースに照会中...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "777（とにかく大当たりしたい波動）" },
+              { k: "B", text: "404（どこかへ消えてしまいたい波動）" },
+              { k: "C", text: "298（税抜価格に弱い庶民派の波動）" },
+              { k: "D", text: "000（無の境地に達したい悟りの波動）" }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog(`共鳴数「${opt.text.slice(0, 3)}」のカルマを登録しました。`);
+              next();
+            });
+          }
+        },
+        {
+          category: "第5検査：誠実性・自己肯定感チェック",
+          title: "あなたは自分のことを「正直で、わりと素晴らしい人間だ」と思いますか？",
+          hint: "※心の奥底にある本音をそのままお選びください。",
+          aiLog: "微細な迷い・嘘検知アルゴリズム稼働中...",
+          render: (body, next) => {
+            const stage = document.createElement("div");
+            stage.className = "dodge-stage";
+
+            const yesBtn = document.createElement("button");
+            yesBtn.type = "button";
+            yesBtn.className = "option-btn";
+            yesBtn.innerHTML = `<span class="option-key">A</span><span>はい、控えめに言っても聖人君子です</span>`;
+
+            const noBtn = document.createElement("button");
+            noBtn.type = "button";
+            noBtn.className = "option-btn dodge-btn";
+            noBtn.innerHTML = `<span class="option-key">B</span><span>いいえ、そんなことありません</span>`;
+
+            stage.appendChild(yesBtn);
+            stage.appendChild(noBtn);
+            body.appendChild(stage);
+
+            yesBtn.addEventListener("click", () => {
+              state.choiceIndices.push(0);
+              setAiLog("高い自己肯定感を確認！堂々とした魂です。");
+              next();
+            });
+
+            function evade() {
+              if (state.dodgeCount >= 3) return;
+              state.dodgeCount += 1;
+              beep(320 + state.dodgeCount * 90, 0.06, "sawtooth", 0.04);
+              const x = (Math.random() - 0.5) * 160;
+              const y = (Math.random() - 0.5) * 45;
+              noBtn.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px)`;
+              if (state.dodgeCount === 1) {
+                setAiLog("おっと！自己評価を低く見積もる波動が反発しています。");
+              } else if (state.dodgeCount === 2) {
+                setAiLog("深層意識が否定の選択を拒否しています！");
+              } else if (state.dodgeCount >= 3) {
+                noBtn.style.transform = "translate(0, 0)";
+                noBtn.innerHTML = `<span class="option-key">B</span><span>いいえ（でも本当は結構いいヤツだと思っている）</span>`;
+                setAiLog("波動が安定しました。そのまま選択できます。");
+              }
+            }
+
+            noBtn.addEventListener("mouseenter", evade);
+            noBtn.addEventListener("click", () => {
+              if (state.dodgeCount < 3) {
+                evade();
+                return;
+              }
+              state.choiceIndices.push(1 + state.dodgeCount);
+              next();
+            });
+          }
+        },
+        {
+          category: "第6検査：深夜・背徳の通知テスト",
+          title: "深夜1時30分、枕元のスマホがブルッと震えました。誰からの通知だったら一番ドキッとしますか？",
+          hint: "※秘密の欲求やストレス耐性を高精度に判定します。",
+          aiLog: "深夜帯のアドレナリン分泌パターンを解析中...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "昔ちょっと気になってた人からの「今起きてる？」" },
+              { k: "B", text: "ネット通販からの「まもなくお届け予定です」" },
+              { k: "C", text: "大好きな推し・趣味界隈からの奇跡の速報通知" },
+              { k: "D", text: "仕事や学校関係者からの「明日の朝の件ですが…」" }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog("深夜の心拍変動シミュレーションを完了しました。");
+              next();
+            });
+          }
+        },
+        {
+          category: "第7検査：生体オーラ指紋スキャン",
+          title: "下の生体センサーを2秒間長押しして、指先から魂のオーラを送信してください。",
+          hint: "※PCの方はマウスで長押し、スマホの方は指で長押し（またはスペースキー長押し）してください。",
+          aiLog: "生体オーラ受信待機中... 静電気の微弱信号を捉えています。",
+          render: (body, next) => {
+            const zone = document.createElement("div");
+            zone.className = "scanner-zone";
+            zone.innerHTML = `
+              <button type="button" id="scanBtn" class="scan-btn">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                </svg>
+                <span style="font-size:12px;font-weight:800;margin-top:4px;">長押しスキャン</span>
+              </button>
+              <div class="scan-bar-wrap"><div id="scanBarFill" class="scan-bar-fill"></div></div>
+              <div id="telemetryLine" class="telemetry-line">センサーに触れてください...</div>
+            `;
+            body.appendChild(zone);
+
+            const scanBtn = zone.querySelector("#scanBtn");
+            const barFill = zone.querySelector("#scanBarFill");
+            const tele = zone.querySelector("#telemetryLine");
+
+            let progress = 0;
+            let timer = null;
+            let done = false;
+
+            const fakeLogs = [
+              "オーラ受信中... 昨日の塩分摂取量: やや高め",
+              "指先から「休日にダラダラしたい欲」を検出...",
+              "前世のカルマ: コンビニで箸を断りそびれた罪",
+              "魂の透明度: 78.4%（曇り時々晴れ）"
+            ];
+
+            function startScan(e) {
+              if (e) e.preventDefault();
+              if (done || timer) return;
+              scanBtn.classList.add("scanning");
+              beep(440, 0.08);
+              timer = setInterval(() => {
+                progress += 2.5;
+                barFill.style.width = `${Math.min(progress, 100)}%`;
+                const idx = Math.min(Math.floor(progress / 25), fakeLogs.length - 1);
+                tele.textContent = fakeLogs[idx];
+                if (progress % 20 === 0) beep(440 + progress * 4, 0.04, "sine", 0.03);
+                if (progress >= 100) {
+                  clearInterval(timer);
+                  timer = null;
+                  done = true;
+                  window.removeEventListener("pointerup", stopScan);
+                  scanBtn.classList.remove("scanning");
+                  tele.textContent = "✅ 生体オーラの受信が完了しました！";
+                  state.choiceIndices.push(Math.floor(Math.random() * 4));
+                  setAiLog("生体オーラの解析が完了。非常に特徴的な波形です。");
+                  setTimeout(next, 450);
+                }
+              }, 50);
+            }
+
+            function stopScan() {
+              if (done) return;
+              if (timer) {
+                clearInterval(timer);
+                timer = null;
+              }
+              scanBtn.classList.remove("scanning");
+              if (progress < 100) {
+                progress = 0;
+                barFill.style.width = "0%";
+                tele.textContent = "途中で離されました！もう一回長押ししてください。";
+              }
+            }
+
+            scanBtn.addEventListener("pointerdown", startScan);
+            window.addEventListener("pointerup", stopScan, { once: false });
+            scanBtn.addEventListener("pointercancel", stopScan);
+            scanBtn.addEventListener("keydown", (e) => {
+              if (e.key === " " || e.key === "Enter") startScan(e);
+            });
+            scanBtn.addEventListener("keyup", (e) => {
+              if (e.key === " " || e.key === "Enter") stopScan();
+            });
+          }
+        },
+        {
+          category: "第8検査：深夜2時の禁断トレード",
+          title: "深夜2時、目の前に「絶対に太らない魔法のラーメン」と「現金100万円」があります。片方だけ選ぶなら？",
+          hint: "※欲望と理性のバランスを極限状態で測定します。",
+          aiLog: "食欲中枢と金銭欲中枢の競合を観測中...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "迷わず魔法のラーメンをすする（汁まで完飲）" },
+              { k: "B", text: "100万円を握りしめて後でラーメンを1000杯食べる" },
+              { k: "C", text: "両方を同時に抱えてダッシュで逃走を試みる" }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog("欲望の優先順位をプロファイルに反映しました。");
+              next();
+            });
+          }
+        },
+        {
+          category: "第9検査：脳波直接透視テスト",
+          title: "今、あなたの脳波を直接読み取りました。頭の中に「カレーパン」または「ピンクの象」を一瞬でも思い浮かべましたね？",
+          hint: "※脳内イメージの残像レベルをチェックしています。",
+          aiLog: "前頭葉のイメージ残像を直接スキャン中...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "はい、見事に思い浮かべてしまいました（図星）" },
+              { k: "B", text: "いいえ！（※読んだ瞬間に思い浮かんでしまった）" },
+              { k: "C", text: "それより今、ちょっとお腹が空いてきました" }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog("やはりカレーパン系統の強い波動が出ていました。");
+              next();
+            });
+          }
+        },
+        {
+          category: "第10検査：就寝前ラストアクション",
+          title: "布団に入ってから「さあ寝よう」と思った直後、ついやってしまいがちなことは？",
+          hint: "※日常の無意識行動から、あなたの隠れた執着心を割り出します。",
+          aiLog: "夜間の意識低下時における習慣ループを抽出中...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "「1本だけ」のつもりが2時間溶けているショート動画" },
+              { k: "B", text: "買う気もないのに眺め続けるネット通販のカート" },
+              { k: "C", text: "昔撮った意味不明な写真やスクショの振り返り" },
+              { k: "D", text: "明日の天気とアラームのオン・オフを3回確認" }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.choiceIndices.push(idx);
+              setAiLog("就寝前の精神消耗パターンを登録しました。");
+              next();
+            });
+          }
+        },
+        {
+          category: "第11検査：人生の究極価値観",
+          title: "人生において、より重要で尊いものはどちらですか？",
+          hint: "※あなたの魂の最終クラスを決定づける重要な分岐です。",
+          aiLog: "全宇宙の価値観天秤を起動中...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "宇宙の真理と、永遠に変わらぬ崇高な愛", karaage: false },
+              { k: "B", text: "揚げたてで衣がサックサクのジューシーな唐揚げ（レモンは任意）", karaage: true }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.pickedKaraage = opt.karaage;
+              state.choiceIndices.push(idx);
+              setAiLog("魂の根源的価値観を受信しました。");
+              next();
+            });
+          }
+        },
+        {
+          category: "最終検査：深層魂契約",
+          title: "すべての生体・心理計測が完了しました。これから導き出される「真実の姿」を受け入れる覚悟はありますか？",
+          hint: "※魂同期率が最終フェーズに到達しました。",
+          aiLog: "最終量子演算の準備が整いました...",
+          render: (body, next) => {
+            const opts = [
+              { k: "A", text: "100%覚悟はできています。すべて暴いてください", trust: true },
+              { k: "B", text: "ちょっと怖いけど、お手柔らかにお願いします", trust: false },
+              { k: "C", text: "気に入らなかったら結果を変えたいです", trust: false }
+            ];
+            renderOptions(body, opts, (opt, idx) => {
+              state.trustedQuack = opt.trust;
+              state.choiceIndices.push(idx);
+              next();
+            });
+          }
+        }
+      ];
+
+      function renderOptions(container, opts, onPick) {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        opts.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="option-key">${opt.k}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => {
+            beep(640, 0.07, "sine");
+            onPick(opt, idx);
+          });
+          list.appendChild(btn);
+        });
+        container.appendChild(list);
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.step];
+        const total = QUESTIONS.length;
+        $("qCounter").textContent = `QUESTION ${state.step + 1} / ${total}`;
+        const fakeSync = (8 + (state.step / total) * 86 + Math.random() * 4).toFixed(1);
+        $("qSync").textContent = `魂同期率: ${fakeSync}%`;
+        $("progressFill").style.width = `${((state.step) / total) * 100}%`;
+
+        $("qCategory").textContent = q.category;
+        $("qTitle").textContent = q.title;
+        $("qHint").textContent = q.hint;
+        setAiLog(q.aiLog);
+
+        const body = $("qBody");
+        body.innerHTML = "";
+        q.render(body, () => {
+          state.step += 1;
+          if (state.step < total) {
+            renderQuestion();
+          } else {
+            runFakeLoading();
+          }
+        });
+      }
+
+      // --- Loading Sequence ---
+      function runFakeLoading() {
+        showScreen("loading");
+        const steps = [
+          { pct: 18, msg: "深層量子モデルに接続中..." },
+          { pct: 43, msg: "あなたの深層記憶と生体波形を照合中..." },
+          { pct: 69, msg: "前世のカルマ係数と守護霊波動を解析中..." },
+          { pct: 91, msg: "15種類の深層タイプから最適解を抽出中..." },
+          { pct: 99, msg: "最終プロファイルを生成中..." },
+          { pct: 100, msg: "解析完了！結果が出ました" }
+        ];
+        let i = 0;
+        const pctEl = $("loadingPct");
+        const msgEl = $("loadingMsg");
+        const barEl = $("loadingBar");
+
+        function tick() {
+          const item = steps[i];
+          pctEl.textContent = `${item.pct}%`;
+          msgEl.textContent = item.msg;
+          barEl.style.width = `${item.pct}%`;
+          beep(480 + i * 55, 0.06, "triangle", 0.04);
+          i += 1;
+          if (i < steps.length) {
+            setTimeout(tick, 480);
+          } else {
+            setTimeout(() => {
+              computeFakeResult();
+              openShadyModal(
+                {
+                  emoji: "💋",
+                  tag: "特別オファーのご案内♡",
+                  title: "【おめでとうございます！】999,999人目のアクセスに当選しました！",
+                  text: "今夜限定『秘密のVIPナイト会員権（先着1名）』のご案内をスキップして、あなたの診断結果を今すぐご覧いただけます。",
+                  note: "※下のボタンからそのまま診断結果へお進みください。",
+                  closeLabel: "✨ 広告を閉じて診断結果を見る"
+                },
+                () => {
+                  showScreen("result");
+                  playFanfare();
+                }
+              );
+            }, 380);
+          }
+        }
+        tick();
+      }
+
+      // --- Result Calculation (Well-distributed across all 15 archetypes) ---
+      function computeFakeResult() {
+        // Mix choice sequence hash + random jitter + anti-repeat history
+        let hash = 2166136261;
+        state.choiceIndices.forEach((c, i) => {
+          hash ^= (c + 1) * (i + 7);
+          hash = Math.imul(hash, 16777619);
+        });
+        const randomOffset = Math.floor(Math.random() * ARCHETYPES.length);
+        const timeMix = Date.now() % ARCHETYPES.length;
+        let idx = Math.abs(hash + randomOffset + timeMix + state.sliderVal) % ARCHETYPES.length;
+
+        // Avoid repeating recent archetypes in the same session so results spread nicely
+        if (state.recentArchetypes.length >= ARCHETYPES.length) {
+          state.recentArchetypes = [];
+        }
+        let guard = 0;
+        while (state.recentArchetypes.includes(idx) && guard < ARCHETYPES.length) {
+          idx = (idx + 1) % ARCHETYPES.length;
+          guard += 1;
+        }
+        state.recentArchetypes.push(idx);
+        state.currentArchetypeIndex = idx;
+
+        state.stats = STAT_LABELS.map((_, sIdx) => {
+          const base = 38 + Math.floor(Math.random() * 58);
+          const choiceBias = (state.choiceIndices[sIdx % state.choiceIndices.length] || 0) * 3;
+          return Math.min(99, base + (choiceBias % 12));
+        });
+        renderResult();
+      }
+
+      function renderResult() {
+        const arch = ARCHETYPES[state.currentArchetypeIndex];
+        $("resultRarity").textContent = arch.rarity;
+        $("tamperedBadge").classList.toggle("hidden", !state.tampered);
+        $("resultNameLine").textContent = `${state.nickname} さんの深層魂波動タイプは…`;
+        $("resultTitle").textContent = arch.title;
+        $("resultCatchphrase").textContent = arch.catchphrase;
+
+        const barnumEl = $("barnumList");
+        barnumEl.innerHTML = "";
+        const extraLine = state.pickedKaraage
+          ? "また、宇宙の真理よりも「揚げたての唐揚げ」を迷わず優先できる健全な直感と人間味にあふれています。"
+          : "また、目先の誘惑に打ち勝ち「宇宙の真理」を選び取る、極めてロマンチストで理想主義な一面を秘めています。";
+        const trustLine = state.trustedQuack
+          ? "（※揺るぎない信頼の波動が観測されたため、潜在魅力係数が+15%補正されています）"
+          : "";
+
+        [...arch.barnum, `${extraLine} ${trustLine}`.trim()].forEach((txt) => {
+          const li = document.createElement("li");
+          li.textContent = txt;
+          barnumEl.appendChild(li);
+        });
+
+        $("luckyItem").textContent = arch.luckyItem;
+        $("dangerEvent").textContent = arch.dangerEvent;
+        $("guardianMsg").textContent = arch.guardian;
+
+        renderStatsBars();
+        renderRadarSvg();
+      }
+
+      function renderStatsBars() {
+        const container = $("statsBars");
+        container.innerHTML = "";
+        state.stats.forEach((val, i) => {
+          const item = document.createElement("div");
+          item.className = "stat-item";
+          const displayPct = Math.min(val, 100);
+          item.innerHTML = `
+            <div class="stat-item-top">
+              <span>${STAT_LABELS[i]}</span>
+              <span class="stat-val">${val} / 100</span>
+            </div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fg" style="width:${displayPct}%"></div>
+            </div>
+          `;
+          container.appendChild(item);
+        });
+      }
+
+      function renderRadarSvg() {
+        const svg = $("radarSvg");
+        const count = STAT_LABELS.length;
+        const radius = 88;
+        let html = "";
+
+        [0.25, 0.5, 0.75, 1].forEach((scale) => {
+          const pts = [];
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+            pts.push(`${(Math.cos(angle) * radius * scale).toFixed(1)},${(Math.sin(angle) * radius * scale).toFixed(1)}`);
+          }
+          html += `<polygon points="${pts.join(" ")}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+        });
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+          const x = Math.cos(angle) * radius;
+          const y = Math.sin(angle) * radius;
+          html += `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+
+          const lx = Math.cos(angle) * (radius + 26);
+          const ly = Math.sin(angle) * (radius + 20);
+          const anchor = Math.abs(lx) < 10 ? "middle" : (lx > 0 ? "start" : "end");
+          html += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="#cbd5e1" font-size="10.5" font-weight="700">${STAT_LABELS[i]}</text>`;
+        }
+
+        const dataPts = [];
+        const dots = [];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+          const ratio = Math.min(state.stats[i], 115) / 100;
+          const x = Math.cos(angle) * radius * ratio;
+          const y = Math.sin(angle) * radius * ratio;
+          dataPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+          dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#22d3ee" stroke="#0f172a" stroke-width="1.5"/>`);
+        }
+
+        html += `<polygon points="${dataPts.join(" ")}" fill="rgba(34,211,238,0.24)" stroke="#22d3ee" stroke-width="2.2"/>`;
+        html += dots.join("");
+        svg.innerHTML = html;
+      }
+
+      // --- Result Action Buttons ---
+      $("padStatsBtn").addEventListener("click", () => {
+        state.tampered = true;
+        state.stats = state.stats.map(() => 96 + Math.floor(Math.random() * 14));
+        playFanfare();
+        renderResult();
+        showToast("💎 波動ブーストで全ステータスが限界突破しました！");
+      });
+
+      $("rerollBtn").addEventListener("click", () => {
+        let nextIdx = Math.floor(Math.random() * ARCHETYPES.length);
+        if (nextIdx === state.currentArchetypeIndex) {
+          nextIdx = (nextIdx + 1) % ARCHETYPES.length;
+        }
+        state.currentArchetypeIndex = nextIdx;
+        state.stats = state.stats.map(() => 42 + Math.floor(Math.random() * 57));
+        state.tampered = false;
+        beep(720, 0.1, "triangle");
+        renderResult();
+        showToast("🎲 別次元の人格を再解析しました！");
+      });
+
+      $("copyBtn").addEventListener("click", async () => {
+        const arch = ARCHETYPES[state.currentArchetypeIndex];
+        const summary = [
+          `【超精密・深層魂波動（SOUL-WAVE™）性格診断結果】`,
+          `被験者：${state.nickname}`,
+          `診断タイプ：${arch.title}（${arch.rarity}）`,
+          `${arch.catchphrase}`,
+          `ラッキーアイテム：${arch.luckyItem}`,
+          `※国際心理量子工学研究所 公認鑑定書`
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(summary);
+          beep(880, 0.08);
+          showToast("📋 鑑定書をクリップボードにコピーしました！");
+        } catch (_) {
+          showToast("コピーに失敗しました（ブラウザ権限をご確認ください）");
+        }
+      });
+
+      $("retryBtn").addEventListener("click", () => {
+        beep(500, 0.08);
+        showScreen("start");
+      });
+
+      // --- Shady / Erotic-Parody Ads Engine (Unclosable!) ---
+      const TOP_ADS = [
+        {
+          thumb: "💋",
+          headline: "【緊急♡】今夜、半径3m以内で寂しがっている〇〇がいます！",
+          sub: "会員数800万人突破！今すぐ秘密のメッセージを確認する▶",
+          modal: {
+            emoji: "🍮",
+            tag: "寂しがり屋の正体",
+            title: "冷蔵庫の奥で賞味期限を2日過ぎたプリンが寂しがっています♡",
+            text: "今夜、あなたにスプーンで優しく救い上げられるのを静かに待っています。今すぐキッチンへ向かいましょう。",
+            note: "※深夜のつまみ食いは魂のカロリーに直結します。",
+            closeLabel: "プリンを思い出して戻る"
+          }
+        },
+        {
+          thumb: "🌹",
+          headline: "【秘密の夜♡】年上の艶めかしい女性があなたの悩みを聞きます",
+          sub: "「ねえ、もう寝たの…？ちょっとだけ声聞かせて♡」今すぐ接続▶",
+          modal: {
+            emoji: "🪴",
+            tag: "秘密のホットライン接続完了",
+            title: "近所の自治会長（68歳・趣味は盆栽）につながりました！",
+            text: "「やあ、今夜も夜更かしかい？ところで来週の資源ゴミの分別、ペットボトルのラベルはちゃんと剥がして出してくれよな！」",
+            note: "※ただいま大変混み合っております。",
+            closeLabel: "ゴミ分別を誓って戻る"
+          }
+        },
+        {
+          thumb: "🔥",
+          headline: "【衝撃】1滴でモテ度4000%上昇!? 禁断のフェロモン香水『魅惑の夜』",
+          sub: "※使用直後から周囲の視線が釘付けに！今なら限定公開中▶",
+          modal: {
+            emoji: "🐟",
+            tag: "プレミアム香料のご案内",
+            title: "『魅惑の夜』只今ご注文殺到により180年待ちとなっております",
+            text: "ちなみに極秘成分は濃厚なサバの味噌煮エキスです。人間からの視線はもちろん、半径50m以内の野良猫が猛ダッシュで集まってきます。",
+            note: "※再入荷通知の受付は終了しました。",
+            closeLabel: "猫にモテる未来を想像して戻る"
+          }
+        },
+        {
+          thumb: "💸",
+          headline: "【悪用厳禁】寝る前に3秒見るだけで臨時収入が舞い込む！？魔法の壁紙",
+          sub: "実践者の99.8%が「確かに見た気はする」と絶賛！今すぐ入手▶",
+          modal: {
+            emoji: "🪙",
+            tag: "金運波動チャージ完了",
+            title: "おめでとうございます！あなたの心が1億円分だけ豊かになりました",
+            text: "強大な金運波動を送信しました。あとは明日も普通に仕事や学業を頑張ると、不思議とお給料やお小遣いが手に入ります。",
+            note: "※効果の現れ方には極めて大きな個人差があります。",
+            closeLabel: "明日も頑張る決意をして戻る"
+          }
+        }
+      ];
+
+      const INLINE_ADS = [
+        {
+          text: "【禁断♡】たった1滴で異性が振り返る！？魅惑のフェロモン香水『魅惑の夜』",
+          modal: TOP_ADS[2].modal
+        },
+        {
+          text: "【大人の裏ワザ】深夜2時の「今起きてる？」連絡に100%勝てる返信テンプレート♡",
+          modal: {
+            emoji: "🛌",
+            tag: "禁断の恋愛心理術",
+            title: "必勝テンプレート：「ごめん今もう夢の中（既読）」",
+            text: "深夜2時に送られてくる甘美な誘惑には、あえて即答せず睡眠時間を死守する余裕こそが真の色気を生みます。",
+            note: "※ご利用は計画的に。",
+            closeLabel: "余裕のある大人になって戻る"
+          }
+        },
+        {
+          text: "【警告】あなたのスマホから「休日にダラダラしたい波動」が漏れ出しています！",
+          modal: {
+            emoji: "🛋️",
+            tag: "緊急波動レポート",
+            title: "非常に濃厚な「明日休みになれ波動」を検出しました",
+            text: "対処法：お気に入りのお菓子と飲み物を用意して、堂々と横になってください。",
+            note: "※国際リラックス推進機構 非推奨",
+            closeLabel: "堂々とゴロゴロしに戻る"
+          }
+        }
+      ];
+
+      const BOTTOM_AD_MODALS = {
+        capsule: {
+          emoji: "🌶️",
+          tag: "夜専用サプリのご案内",
+          title: "【限界突破】超濃縮・激辛一味唐辛子エキス配合（※現在品切れ中）",
+          text: "飲めば確かに目がギンギンに冴えて夜が3倍長く感じられますが、翌朝の胃腸への責任は負いかねます。",
+          note: "※18歳未満および胃弱の方はご遠慮ください。",
+          closeLabel: "胃腸を労わりながら戻る"
+        },
+        madam: TOP_ADS[1].modal,
+        fortune: TOP_ADS[3].modal
+      };
+
+      const CHAT_BAITS = [
+        {
+          sender: "ミサキ(24)♡ ・ 今オンライン",
+          msg: "「ねえ、診断の途中？今ヒマだから2人きりで話そ…♡」",
+          modal: {
+            emoji: "💌",
+            tag: "秘密のトークルーム",
+            title: "ミサキ(24)♡ は今「通信制限中」のため返信できません",
+            text: "「ごめんね♡ ギガが足りなくてメッセージ送れないの…代わりにあなたの診断結果を応援してるからね！」",
+            note: "※Wi-Fi環境での再接続をおすすめします。",
+            closeLabel: "応援を受け取って戻る"
+          }
+        },
+        {
+          sender: "艶子(ヒミツ♡) ・ 半径200m",
+          msg: "「あなたのタイプ、私と相性120%かも…今夜空いてる？💋」",
+          modal: {
+            emoji: "🏪",
+            tag: "半径200mからのメッセージ",
+            title: "今夜も元気に営業中の24時間スーパーからお知らせです",
+            text: "「今夜お時間空いていませんか？タイムセールの半額惣菜があなたをお待ちしております♡」",
+            note: "※売り切れの際はご容赦ください。",
+            closeLabel: "半額惣菜を思い浮かべて戻る"
+          }
+        }
+      ];
+
+      let currentTopAdIdx = 0;
+      let currentInlineAdIdx = 0;
+      let currentChatIdx = 0;
+      let modalCloseCallback = null;
+      let chatReappearTimer = null;
+
+      function openShadyModal(data, onClose) {
+        $("adModalEmoji").textContent = data.emoji || "💋";
+        $("adModalTag").textContent = data.tag || "PR";
+        $("adModalTitle").textContent = data.title;
+        $("adModalText").textContent = data.text;
+        $("adModalNote").textContent = data.note || "";
+        $("adModalCloseBtn").textContent = data.closeLabel || "閉じて戻る";
+        modalCloseCallback = typeof onClose === "function" ? onClose : null;
+        $("adModalBackdrop").classList.remove("hidden");
+        beep(780, 0.08, "sawtooth", 0.04);
+      }
+
+      function closeShadyModal() {
+        $("adModalBackdrop").classList.add("hidden");
+        beep(520, 0.06, "sine");
+        if (modalCloseCallback) {
+          const cb = modalCloseCallback;
+          modalCloseCallback = null;
+          cb();
+        }
+      }
+
+      $("adModalCloseBtn").addEventListener("click", closeShadyModal);
+      $("adModalFakeX").addEventListener("click", (e) => {
+        e.stopPropagation();
+        beep(260, 0.1, "square", 0.04);
+        showToast("😜 この「×」では閉じられません！下のボタンから進んでください");
+      });
+
+      function renderTopAd() {
+        const ad = TOP_ADS[currentTopAdIdx];
+        $("topAdThumb").innerHTML = `${ad.thumb}<span class="mosaic-badge">モザイク</span>`;
+        $("topAdHeadline").textContent = ad.headline;
+        $("topAdSub").textContent = ad.sub;
+      }
+
+      $("topShadyBanner").addEventListener("click", () => {
+        openShadyModal(TOP_ADS[currentTopAdIdx].modal);
+      });
+
+      $("topAdFakeClose").addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentTopAdIdx = (currentTopAdIdx + 1) % TOP_ADS.length;
+        renderTopAd();
+        beep(340, 0.07, "sawtooth", 0.04);
+        showToast("🚫 広告を消すことはできません（次の特別オファーを表示中）");
+      });
+
+      $("inlineQuizAd").addEventListener("click", () => {
+        openShadyModal(INLINE_ADS[currentInlineAdIdx].modal);
+      });
+
+      document.querySelectorAll(".shady-mini-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-ad-id");
+          if (BOTTOM_AD_MODALS[id]) openShadyModal(BOTTOM_AD_MODALS[id]);
+        });
+      });
+
+      $("floatingChatAd").addEventListener("click", () => {
+        openShadyModal(CHAT_BAITS[currentChatIdx].modal);
+      });
+
+      $("chatAdClose").addEventListener("click", (e) => {
+        e.stopPropagation();
+        $("floatingChatAd").classList.add("hidden-ad");
+        beep(400, 0.06);
+        showToast("💬 閉じようとしましたが、すぐまた話しかけてきます♡");
+        clearTimeout(chatReappearTimer);
+        chatReappearTimer = setTimeout(() => {
+          currentChatIdx = (currentChatIdx + 1) % CHAT_BAITS.length;
+          const bait = CHAT_BAITS[currentChatIdx];
+          $("chatAdSender").textContent = bait.sender;
+          $("chatAdMsg").textContent = "「ねえ、なんで閉じたの？寂しいな…♡」";
+          $("floatingChatAd").classList.remove("hidden-ad");
+        }, 3200);
+      });
+
+      // Rotate top & inline shady ads periodically
+      setInterval(() => {
+        currentTopAdIdx = (currentTopAdIdx + 1) % TOP_ADS.length;
+        renderTopAd();
+        currentInlineAdIdx = (currentInlineAdIdx + 1) % INLINE_ADS.length;
+        $("inlineQuizAdText").textContent = INLINE_ADS[currentInlineAdIdx].text;
+      }, 6500);
+
+      // Pop up floating ero-bait chat after 4s and cycle
+      setTimeout(() => {
+        $("floatingChatAd").classList.remove("hidden-ad");
+      }, 4000);
+
+      setInterval(() => {
+        currentChatIdx = (currentChatIdx + 1) % CHAT_BAITS.length;
+        const bait = CHAT_BAITS[currentChatIdx];
+        $("chatAdSender").textContent = bait.sender;
+        $("chatAdMsg").textContent = bait.msg;
+        $("floatingChatAd").classList.remove("hidden-ad");
+      }, 18000);
+    })();
+  </script>
+</body>
+
+</html>
